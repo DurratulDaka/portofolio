@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Durratul Daka | Digital Portfolio</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    
+    <!-- Bootstrap 5 + Icons + GSAP + AOS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Modern & Tech vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c10;
+            color: #eef2ff;
+            overflow-x: hidden;
+        }
+
+        /* modern glassmorphism + neon borders */
+        .glass-card {
+            background: rgba(18, 22, 35, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 18px rgba(0, 230, 250, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* neon glow text */
+        .neon-text {
+            text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff;
+            font-weight: 700;
+        }
+
+        .gradient-bg {
+            background: radial-gradient(circle at 20% 30%, #0a192f, #020617);
+        }
+
+        .btn-cyber {
+            background: linear-gradient(95deg, #00e0ff, #0077ff);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: 0.2s;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(0, 150, 255, 0.3);
+        }
+
+        .btn-cyber:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 18px #00ccff;
+            background: linear-gradient(95deg, #00c3ff, #2a6eff);
+            color: white;
+        }
+
+        .outline-cyber {
+            background: transparent;
+            border: 1.5px solid #0ff;
+            border-radius: 40px;
+            padding: 10px 24px;
+            color: #0ff;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .outline-cyber:hover {
+            background: #0ff22a10;
+            box-shadow: 0 0 10px #0ff;
+            color: #0ff;
+        }
+
+        .navbar-custom {
+            background: rgba(8, 12, 24, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 6px;
+            transition: 0.2s;
+            color: #ccd6f6 !important;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #0ff !important;
+            text-shadow: 0 0 5px #0ff;
+        }
+
+        /* custom circle avatar glow */
+        .avatar-glow {
+            border-radius: 50%;
+            border: 3px solid cyan;
+            box-shadow: 0 0 28px cyan, 0 0 8px #0ff;
+            transition: 0.3s;
+        }
+
+        .avatar-glow:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px #0ff;
+        }
+
+        .skill-badge {
+            background: rgba(0, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 0.5px solid cyan;
+            transition: 0.2s;
+        }
+
+        .skill-badge:hover {
+            background: rgba(0, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .project-card {
+            background: rgba(15, 25, 45, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            border-color: cyan;
+            box-shadow: 0 20px 35px -12px rgba(0, 255, 255, 0.4);
+        }
+
+        .project-img {
+            height: 200px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.03);
+        }
+
+        footer {
+            background: #03050b;
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        /* wave custom */
+        .wave-sep {
+            line-height: 0;
+        }
+
+        input, textarea, .form-floating label {
+            background-color: transparent !important;
+            color: #eef2ff !important;
+        }
+
+        .form-control, .form-floating>.form-control {
+            background: rgba(10, 20, 35, 0.6);
+            border: 1px solid #2a3b5c;
+            color: white;
+        }
+
+        .form-control:focus {
+            border-color: #0ff;
+            box-shadow: 0 0 0 0.25rem rgba(0, 255, 255, 0.25);
+        }
+        
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        .digital-badge {
+            background: linear-gradient(145deg, #111c2f, #081020);
+        }
+
+        ::selection {
+            background: cyan;
+            color: black;
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+
+<!-- Floating Particles Effect (CSS only, minimal) -->
+<div style="position: fixed; top:0; left:0; width:100%; height:100%; pointer-events: none; z-index:0;">
+    <div class="position-absolute w-100 h-100" style="background: radial-gradient(circle at 20% 40%, rgba(0,255,255,0.02) 0%, rgba(0,0,0,0) 70%);"></div>
+</div>
+
+<!-- Modern Navbar with glass -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="#" style="letter-spacing: -0.5px;">
+            <span style="color:#0ff">✦</span> Durratul Daka
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="min-vh-100 d-flex align-items-center pt-5">
+    <div class="container text-center text-lg-start py-5" data-aos="fade-up">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-1 order-2 mt-4 mt-lg-0" data-aos="fade-right">
+                <span class="badge bg-primary bg-opacity-25 text-cyan mb-3 px-3 py-2 rounded-pill"><i class="fa-regular fa-star"></i> DIGITAL CREATOR</span>
+                <h1 class="display-3 fw-bold" style="font-family: 'Space Grotesk'">Durratul <span style="color:#0ff">Daka</span></h1>
+                <p class="lead mt-3 text-light-50" style="color:#b9c7d9">Pelajar RPL | Game Enthusiast | Web Explorer</p>
+                <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">
+                    <a href="#projects" class="btn btn-cyber"><i class="fas fa-code me-2"></i>Explore Work</a>
+                    <a href="#contact" class="btn outline-cyber"><i class="fas fa-paper-plane me-2"></i>Contact</a>
+                </div>
+                <div class="mt-5 d-flex gap-3 flex-wrap justify-content-center justify-content-lg-start">
+                    <span class="skill-badge"><i class="fab fa-html5 me-2 text-warning"></i>HTML5</span>
+                    <span class="skill-badge"><i class="fab fa-css3-alt me-2 text-info"></i>CSS3</span>
+                    <span class="skill-badge"><i class="fab fa-php me-2 text-primary"></i>PHP</span>
+                    <span class="skill-badge"><i class="fas fa-gamepad me-2 text-success"></i>Game Dev</span>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-1 text-center" data-aos="fade-left">
+                <div class="position-relative d-inline-block">
+                    <img src="me.jpg" alt="Durratul Daka" class="img-fluid rounded-circle" style="width: 280px; height: 280px; object-fit: cover; background: #0f172f; border-radius: 50%;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section Modern -->
+<section id="about" class="py-5" style="background: #070c17b3;">
+    <div class="container py-4" data-aos="fade-up">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-5"><span class="neon-text">About</span> Me</h2>
+            <div class="mx-auto" style="width: 70px; height: 3px; background: cyan;"></div>
+        </div>
+        <div class="row g-5 align-items-center">
+            <div class="col-md-5 text-center" data-aos="zoom-in">
+                <div class="glass-card p-3 d-inline-block rounded-4">
+                    <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2c1Y3ZpaWlqeWJyd3pobHdwMGdoYXdsejZ2MWFkY3RrbGJ5OGpobiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LmNwrBhejkK9EFP504/giphy.gif" alt="coder illustration" width="220" class="rounded-4">
+                </div>
+            </div>
+            <div class="col-md-7" data-aos="fade-left">
+                <div class="glass-card p-4 p-lg-5">
+                    <h3 class="fw-semibold"><i class="fas fa-user-astronaut me-2" style="color:#0ff"></i> Durratul Daka</h3>
+                    <p class="mt-3 fs-5">Saya bersekolah di <strong class="text-info">SMKN 5 Malang</strong>, jurusan <strong>PPLG (Pengembangan Perangkat Lunak & Gim)</strong>. Saya antusias di dunia web development dan game development, selalu mengeksplorasi teknologi baru dan antarmuka kreatif.</p>
+                    <p class="mb-2"><i class="fas fa-gamepad text-info me-2"></i> <strong>Hobi:</strong> Bermain game online & menciptakan proyek digital simpel.</p>
+                    <p><i class="fas fa-laptop-code text-info me-2"></i> <strong>Fokus:</strong> Pengembangan web dinamis, game interaktif, UI/UX modern.</p>
+                    <div class="mt-4">
+                        <a href="#projects" class="btn btn-cyber btn-sm">Lihat Projek <i class="fas fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section | Era Digital Cards -->
+<section id="projects" class="py-5">
+    <div class="container py-4" data-aos="fade-up">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold"><span class="neon-text">Digital</span> Projects</h2>
+            <p class="lead">Karya inovatif & eksperimen digital</p>
+        </div>
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-md-6 col-lg-3" data-aos="flip-left" data-aos-delay="100">
+                <div class="project-card h-100" onclick="window.open('http://103.186.167.18:8002/rpl3/laravel/pengepul-meme/public/', '_blank')">
+                    <img src="https://media2.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif?cid=790b7611due3oyvq7e8h3236c5qfu4w3wimwrhb1r1x7snob&ep=v1_gifs_search&rid=giphy.gif&ct=g" class="project-img w-100" alt="Laravel Pengepul">
+                    <div class="p-3">
+                        <h4 class="text-info">Laravel Pengepul</h4>
+                        <p>Platform berbagi meme lucu dan stiker. Upload & komunitas digital.</p>
+                        <span class="badge bg-dark">Laravel</span> <span class="badge bg-dark">Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="flip-left" data-aos-delay="200">
+                <div class="project-card h-100" onclick="window.open('http://103.186.167.18:8001/rpl3/kel1/quest_born/')">
+                    <img src="Born.jpeg" class="project-img w-100" alt="quest born">
+                    <div class="p-3">
+                        <h4 class="text-info">Quest Born</h4>
+                        <p>Game petualangan RPG: cari zirah legendaris, pilih jalanmu!</p>
+                        <span class="badge bg-dark">JavaScript</span><span class="badge bg-dark ms-1">Game Dev</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="flip-left" data-aos-delay="300">
+                <div class="project-card h-100" onclick="window.open('https://durratuldaka.github.io/Landing-Page/', '_blank')">
+                    <img src="LandingPage.jpeg" class="project-img w-100" alt="Landing Page">
+                    <div class="p-3">
+                        <h4 class="text-info">Landing Page SMK</h4>
+                        <p>Informasi sekolah dengan desain simpel & modern.</p>
+                        <span class="badge bg-dark">HTML/CSS</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="flip-left" data-aos-delay="400">
+                <div class="project-card h-100" onclick="window.open('https://durratuldaka.github.io/translate_kaggle/', '_blank')">
+                    <img src="Logo_Translate_Kaggle.png" class="project-img w-100" alt="Translate Kaggle">
+                    <div class="p-3">
+                        <h4 class="text-info">Translate Kaggle</h4>
+                        <p>Terjemahan tutorial Python & SQL dari Kaggle untuk eksplorasi data.</p>
+                        <span class="badge bg-dark">Kaggle.com</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="flip-left" data-aos-delay="400">
+                <div class="project-card h-100" onclick="window.open('https://durratuldaka.github.io/portofolio_Batik/')">
+                    <img src="Batik.jpeg" class="project-img w-100" alt="Portofolio Batik">
+                    <div class="p-3">
+                        <h4 class="text-info">Portofolio Batik</h4>
+                        <p>Batik berasal dari kata amba (menulis) dan titik.</p>
+                        <span class="badge bg-dark">Budaya</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="flip-left" data-aos-delay="400">
+                <div class="project-card h-100" onclick="window.open('http://103.186.167.18:8001/rpl3/kel1/admin-panel/dashboard.php')">
+                    <img src="Admin.png" class="project-img w-100" alt="Admin Panel">
+                    <div class="p-3">
+                        <h4 class="text-info">Admin Panel</h4>
+                        <p>Data & management </p>
+                        <span class="badge bg-dark">Budaya</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <p class="text-info"><i class="fas fa-github"></i> Semua projek tersedia di repositori & live demo</p>
+        </div>
+    </div>
+</section>
+
+<!-- Education Section Digital Timeline -->
+<section id="education" class="py-5" style="background: radial-gradient(circle at 30% 10%, #071126, #02070f);">
+    <div class="container py-4" data-aos="fade-up">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">📖 <span class="neon-text">Pendidikan</span></h2>
+            <p>Perjalanan akademik & pengembangan skill</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card p-4 p-lg-5">
+                    <ul class="list-unstyled">
+                        <li class="mb-4 d-flex align-items-start">
+                            <div class="me-3 fs-2">🏫</div>
+                            <div><h4 class="text-info">SD TasikMadu 1 Negeri</h4><p>Dasar pendidikan & karakter</p></div>
+                        </li>
+                        <li class="mb-4 d-flex align-items-start">
+                            <div class="me-3 fs-2">📖</div>
+                            <div><h4 class="text-info">MTS Hidayat Mubtadiin</h4><p>Pengembangan logika dan eksplorasi sains</p></div>
+                        </li>
+                        <li class="d-flex align-items-start">
+                            <div class="me-3 fs-2">💻</div>
+                            <div><h4 class="text-info">SMK Negeri 5 Kota Malang - PPLG</h4><p>Rekayasa Perangkat Lunak & Game. Belajar Laravel, PHP, Game Dev, Desain Web.</p></div>
+                        </li>
+                    </ul>
+                    <div class="text-center mt-3">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1998/1998592.png" width="60" alt="graduation cap" class="opacity-75">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact with working form handler & glass effect -->
+<section id="contact" class="py-5">
+    <div class="container py-5" data-aos="fade-up">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold"><span class="neon-text">Contact</span> Me</h2>
+            <p>Kirim pesan, kolaborasi, atau sekadar bertegur sapa ✨</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="glass-card p-4 p-md-5">
+                    <form id="contactForm" method="post" action="">
+                        <div class="form-floating mb-4">
+                            <input type="email" class="form-control" id="emailInput" placeholder="name@example.com" required>
+                            <label for="emailInput"><i class="far fa-envelope me-1"></i> Email address</label>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <textarea class="form-control" placeholder="Tulis pesan anda..." id="messageInput" style="height: 130px" required></textarea>
+                            <label for="messageInput"><i class="far fa-comment-dots me-1"></i> Pesan Kreatif</label>
+                        </div>
+                        <button type="button" id="sendMessageBtn" class="btn btn-cyber w-100 py-3"><i class="fas fa-paper-plane me-2"></i>Kirim Pesan</button>
+                        <div id="formFeedback" class="mt-3 text-center small"></div>
+                        <hr class="my-4">
+                        <small class="text-white-50 d-block text-center">✨ Jangan masukkan data sensitif — portofolio era digital ✨</small>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- social digital links -->
+        <div class="text-center mt-5">
+            <a href="https://github.com/DurratulDaka" target="_blank" class="text-white mx-3 fs-3"><i class="fab fa-github"></i></a>
+            <a href="#" class="text-white mx-3 fs-3"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="text-white mx-3 fs-3"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-white mx-3 fs-3"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer Modern -->
+<footer class="py-4 mt-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+        <p class="mb-0 text-secondary">© 2025 Durratul Daka — <span class="text-info">Digital Portfolio</span></p>
+        <div>
+            <span class="badge bg-dark me-2"><i class="fas fa-code"></i> Built with Bootstrap + GSAP vibes</span>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+    AOS.init({ duration: 900, once: true, offset: 80 });
+    
+    // tiny animation entry
+    gsap.from(".navbar", { duration: 1, y: -80, opacity: 0, ease: "power2.out" });
+    gsap.from("#home h1", { duration: 1, x: -50, opacity: 0, delay: 0.2 });
+    gsap.from("#home .lead", { duration: 0.8, opacity: 0, y: 20, delay: 0.4 });
+    gsap.from(".avatar-glow", { duration: 1, scale: 0.8, opacity: 0, delay: 0.3, ease: "back" });
+
+    // interactive contact feedback
+    document.getElementById('sendMessageBtn').addEventListener('click', function() {
+        const email = document.getElementById('emailInput').value.trim();
+        const message = document.getElementById('messageInput').value.trim();
+        const feedbackDiv = document.getElementById('formFeedback');
+
+        if (!email || !message) {
+            feedbackDiv.innerHTML = '<div class="alert alert-warning py-2"><i class="fas fa-exclamation-triangle"></i> Harap isi email dan pesan!</div>';
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            feedbackDiv.innerHTML = '<div class="alert alert-danger py-2"><i class="fas fa-times-circle"></i> Masukkan email valid!</div>';
+            return;
+        }
+        // simulate modern send (demo)
+        feedbackDiv.innerHTML = '<div class="alert alert-info py-2"><i class="fas fa-spinner fa-spin"></i> Mengirim pesan digital...</div>';
+        setTimeout(() => {
+            feedbackDiv.innerHTML = '<div class="alert alert-success py-2"><i class="fas fa-check-circle"></i> Terkirim! (Demo portofolio interaktif)</div>';
+            document.getElementById('emailInput').value = '';
+            document.getElementById('messageInput').value = '';
+            setTimeout(() => { feedbackDiv.innerHTML = ''; }, 3500);
+        }, 900);
+    });
+
+    // smooth scroll
+    document.querySelectorAll('.nav-link').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+    
+    // auto highlight active nav on scroll + hover digital effect
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+        let current = "";
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (scrollY >= sectionTop) {
+                current = section.getAttribute("id");
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === "#" + current) {
+                link.classList.add("active");
+            }
+        });
+    });
+    
+    // for cards, ensure external links open safely
+    // also tiny particle effect hover on project cards
+    const projectCards = document.querySelectorAll('.project-card');
+    projectCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            gsap.to(card, { duration: 0.3, boxShadow: "0 0 26px rgba(0,255,255,0.5)", y: -6 });
+        });
+        card.addEventListener('mouseleave', () => {
+            gsap.to(card, { duration: 0.3, boxShadow: "0 8px 32px rgba(0,0,0,0.2)", y: 0 });
+        });
+    });
+</script>
+</body>
+</html>
